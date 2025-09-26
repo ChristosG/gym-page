@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #000000;
+  --foreground: #ffffff;
+  --primary-red: #FF4500;
+  --dark-red: #CC3300;
+  --light-red: #FF6B35;
+  --neon-red: #FF4500;
+  --accent-orange: #FF6B35;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-red);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-red);
+}
+
+/* Form neon glow effect */
+.form-glow {
+  text-shadow: 0 0 10px rgba(255, 69, 0, 0.6), 0 0 20px rgba(255, 69, 0, 0.4), 0 0 30px rgba(255, 69, 0, 0.2);
+}
+
+.form-border {
+  border: 1px solid rgba(255, 69, 0, 0.4);
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.1), inset 0 0 20px rgba(255, 69, 0, 0.05);
+}
+
+.form-border-intense {
+  border: 2px solid rgba(255, 69, 0, 0.6);
+  box-shadow: 0 0 30px rgba(255, 69, 0, 0.3), inset 0 0 20px rgba(255, 69, 0, 0.1);
+}
+
+/* Form gradient text */
+.form-gradient-text {
+  background: linear-gradient(45deg, #FF4500, #FF6B35, #FF8C42);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: formGradientShift 3s ease infinite;
+}
+
+@keyframes formGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Hero mastery pulse animation */
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 69, 0, 0.8); }
+  70% { box-shadow: 0 0 0 15px rgba(255, 69, 0, 0); }
+}
+
+.pulse-red {
+  animation: pulse-red 2s infinite;
+}
+
+/* Grid pattern for Form */
+.form-grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 69, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 69, 0, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Booking card hover effects */
+.booking-card {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 69, 0, 0.2);
+}
+
+.booking-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(255, 69, 0, 0.25);
+  border-color: rgba(255, 69, 0, 0.5);
+}
+
+/* Neon logo glow */
+.logo-glow {
+  filter: drop-shadow(0 0 10px rgba(255, 69, 0, 0.8)) drop-shadow(0 0 20px rgba(255, 69, 0, 0.4));
+}
+
+/* Advanced UI elements */
+.glass-morphism {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 69, 0, 0.2);
+}
+
+.neon-button {
+  background: linear-gradient(135deg, #FF4500, #FF6B35);
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.neon-button:hover {
+  box-shadow: 0 0 30px rgba(255, 69, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Horizontal scroll timetable */
+.scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-red) #111;
+}
+
+.scroll-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: #111;
+  border-radius: 3px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: var(--primary-red);
+  border-radius: 3px;
+}
+
+/* Class slot styles */
+.class-slot {
+  background: rgba(20, 20, 20, 0.9);
+  border: 1px solid rgba(255, 69, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.class-slot:hover {
+  border-color: rgba(255, 69, 0, 0.6);
+  background: rgba(30, 30, 30, 0.95);
+}
+
+.class-slot.selected {
+  border-color: #FF4500;
+  background: rgba(255, 69, 0, 0.1);
 }
